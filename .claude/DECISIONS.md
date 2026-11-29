@@ -76,3 +76,4 @@
 - 2026-11-29: Keces-Abgleich: EUPHONY (DAC-Streamer), EBRAVO (Streamer), EWAVE (Netzwerk-Switch) in eigener Gruppe Streamer & Netzwerk. keces.com ist eine Familienforschungs-Seite, nicht Keces Audio; kecesaudio.com war nicht abrufbar.
 - 2026-11-29: Fix Hersteller-Filter (hidden wurde durch display:flex überschrieben; Filter-JS fehlte in der Vorschau-Version).
 - 2026-11-29: Flackern beim Scrollen über Produktbildern: Hover-Filter/Transition der verlinkten Bilder entfernt (Layout-Test: keine Verschiebung, CLS 0).
+- 2026-11-29: oBravo-Foto auf feste Höhe 300 px (mobil 240 px) wie die Keces-Bilder; vorher Bruchteil-Pixelhöhe (467,7 px) – möglicher Grund fürs Flimmern beim Scrollen.
