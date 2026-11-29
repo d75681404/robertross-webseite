@@ -570,3 +570,21 @@ footer .ainote{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
 .mshot a.mlink:hover img{filter:brightness(1.08)}
 .mshot a.mlink:focus-visible img{outline:2px solid var(--accent,#327677);outline-offset:3px}
 .mshot a.mlink:hover figcaption,.mshot a.mlink:focus-visible figcaption{color:var(--link,#2b6a6b)}
+/* Produktübersicht nach Produktart und Hersteller */
+.po-wrap{margin-top:46px}
+.po-head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.po-head h3{margin:0;font-size:28px}
+.po-filter{display:flex;flex-wrap:wrap;gap:8px}
+.po-filter button{font:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--card-b);background:transparent;color:var(--fg);cursor:pointer}
+.po-filter button:hover{border-color:var(--accent)}
+.po-filter button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.po-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.po{border:1px solid var(--card-b);border-radius:var(--radius);padding:22px 24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.po h4{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--link)}
+.po-b{margin:0 0 8px;font-weight:600}.po-b a{color:inherit;text-decoration:none}.po-b a:hover{color:var(--link)}
+.po-b small{font-weight:400;color:var(--ink-2)}
+.po ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.po li{border:1px solid var(--card-b);border-radius:999px;padding:4px 12px;font-size:14px}
+.po li a{color:var(--link);text-decoration:none}.po li:has(a){border-color:currentColor;color:var(--link)}
+.po li a:hover{text-decoration:underline}
+.po-note{margin-top:18px;font-size:13px}
