@@ -588,3 +588,4 @@ footer .ainote{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
 .po li a{color:var(--link);text-decoration:none}.po li:has(a){border-color:currentColor;color:var(--link)}
 .po li a:hover{text-decoration:underline}
 .po-note{margin-top:18px;font-size:13px}
+.po[hidden],.po-row[hidden]{display:none!important}

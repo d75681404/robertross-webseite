@@ -131,6 +131,25 @@
   // Copyright-Jahr automatisch
   var yr = document.getElementById('yr'); if (yr) { yr.textContent = new Date().getFullYear(); }
 
+  // Produktübersicht: nach Hersteller filtern (ohne JavaScript sind alle Produkte sichtbar)
+  var poWrap = document.getElementById('produktuebersicht');
+  if (poWrap) {
+    var poBtns = poWrap.querySelectorAll('.po-filter button');
+    Array.prototype.forEach.call(poBtns, function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        Array.prototype.forEach.call(poBtns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        Array.prototype.forEach.call(poWrap.querySelectorAll('.po'), function (sec) {
+          var any = false;
+          Array.prototype.forEach.call(sec.querySelectorAll('.po-row'), function (r) {
+            var show = f === 'all' || r.getAttribute('data-b') === f; r.hidden = !show; if (show) { any = true; }
+          });
+          sec.hidden = !any;
+        });
+      });
+    });
+  }
+
   // Kontaktformular: zuerst Versand an den Server-Endpunkt (/_tp/form.php, turbopress).
   // Ist er nicht erreichbar oder antwortet nicht mit Erfolg, öffnet sich stattdessen
   // das E-Mail-Programm mit vorausgefüllter Nachricht – das Formular läuft nie ins Leere.
@@ -158,23 +177,4 @@
         .catch(viaMail);
     });
   }
-})();
-
-// Produktübersicht: nach Hersteller filtern (ohne JavaScript sind alle Produkte sichtbar)
-(function () {
-  var wrap = document.getElementById('produktuebersicht'); if (!wrap) { return; }
-  var btns = wrap.querySelectorAll('.po-filter button');
-  Array.prototype.forEach.call(btns, function (b) {
-    b.addEventListener('click', function () {
-      var f = b.getAttribute('data-f');
-      Array.prototype.forEach.call(btns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      Array.prototype.forEach.call(wrap.querySelectorAll('.po'), function (sec) {
-        var any = false;
-        Array.prototype.forEach.call(sec.querySelectorAll('.po-row'), function (r) {
-          var show = f === 'all' || r.getAttribute('data-b') === f; r.hidden = !show; if (show) { any = true; }
-        });
-        sec.hidden = !any;
-      });
-    });
-  });
 })();

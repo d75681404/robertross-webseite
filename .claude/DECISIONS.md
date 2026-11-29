@@ -74,3 +74,4 @@
 - 2026-11-29: Block „Technische Daten KECES“ entfernt (Kommentar: brauchen wir nicht).
 - 2026-11-29: BP600/1200/2400/5000, P3, E40, S125 aus Produktübersicht entfernt (auf Wunsch).
 - 2026-11-29: Keces-Abgleich: EUPHONY (DAC-Streamer), EBRAVO (Streamer), EWAVE (Netzwerk-Switch) in eigener Gruppe Streamer & Netzwerk. keces.com ist eine Familienforschungs-Seite, nicht Keces Audio; kecesaudio.com war nicht abrufbar.
+- 2026-11-29: Fix Hersteller-Filter (hidden wurde durch display:flex überschrieben; Filter-JS fehlte in der Vorschau-Version).
