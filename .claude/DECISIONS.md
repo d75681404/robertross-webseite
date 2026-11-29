@@ -69,3 +69,4 @@
 - 2026-11-24: Dezenter Hinweis im Footer „Alle Bilder sind Originale, keine KI-generierten Inhalte“ (freiwillig; Aussage muss zur Bildrechte-Klärung passen).
 - 2026-11-24: Weiße Produktfoto-Varianten wieder entfernt; Fotos im hellen Modus wie Original (schwarz), Maße unverändert.
 - 2026-11-29: Nur noch Marken Keces, oBravo, Straight Wire (Eden, Pear Audio, Ferienhäuser, System Audio, Fonica entfernt); Bereich News & Chronik komplett entfernt (news.html/about.html leiten auf Startseite).
+- 2026-11-29: Links entfernt (Sonos, Slim Devices, Hantz, PSB, Luxman-Service, RMP4, VirtualDub); Keces-Produktbilder verlinken auf kecesaudio.de/<produkt>/ (s300, p14, s4, p6, ephono-2), oBravo-Bild auf obravo.de. Noch offen: Fotos Straight Wire/oBravo, genaue Produkt-URLs oBravo/Straight Wire.

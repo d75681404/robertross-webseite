@@ -565,3 +565,8 @@ section.dark:not(.hero){background:radial-gradient(120% 90% at 50% 0,#151718 0,v
 
 footer .ainote{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
 .mgrid.two:has(>:only-child){grid-template-columns:minmax(0,560px);justify-content:center}
+.mshot a.mlink{display:contents;color:inherit;text-decoration:none}
+.mshot a.mlink img{cursor:pointer;transition:filter .25s,transform .25s}
+.mshot a.mlink:hover img{filter:brightness(1.08)}
+.mshot a.mlink:focus-visible img{outline:2px solid var(--accent,#327677);outline-offset:3px}
+.mshot a.mlink:hover figcaption,.mshot a.mlink:focus-visible figcaption{color:var(--link,#2b6a6b)}
