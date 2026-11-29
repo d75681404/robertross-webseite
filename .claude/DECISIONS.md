@@ -77,3 +77,4 @@
 - 2026-11-29: Fix Hersteller-Filter (hidden wurde durch display:flex überschrieben; Filter-JS fehlte in der Vorschau-Version).
 - 2026-11-29: Flackern beim Scrollen über Produktbildern: Hover-Filter/Transition der verlinkten Bilder entfernt (Layout-Test: keine Verschiebung, CLS 0).
 - 2026-11-29: oBravo-Foto auf feste Höhe 300 px (mobil 240 px) wie die Keces-Bilder; vorher Bruchteil-Pixelhöhe (467,7 px) – möglicher Grund fürs Flimmern beim Scrollen.
+- 2026-11-29: oBravo-Foto wieder 560×468 px (mobil 350×292), ganze Pixelwerte.

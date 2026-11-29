@@ -589,7 +589,7 @@ footer .ainote{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
 .po li a:hover{text-decoration:underline}
 .po-note{margin-top:18px;font-size:13px}
 .po[hidden],.po-row[hidden]{display:none!important}
-/* oBravo-Foto: gleiche Höhe wie die anderen Produktbilder, ganze Pixelwerte (kein Flimmern beim Scrollen) */
-.mgrid.two:has(>:only-child){grid-template-columns:minmax(0,360px)}
-.mshot.native img{height:300px;width:100%;max-width:none;aspect-ratio:auto;object-fit:contain;margin-inline:0}
-@media(max-width:760px){.mgrid.two:has(>:only-child){grid-template-columns:minmax(0,1fr)}.mshot.native img{height:240px}}
+/* oBravo-Foto: wieder die frühere Größe (560 × 468 px), aber mit ganzen Pixelwerten (kein Flimmern beim Scrollen) */
+.mgrid.two:has(>:only-child){grid-template-columns:minmax(0,560px)}
+.mshot.native img{height:468px;width:100%;max-width:none;aspect-ratio:auto;object-fit:contain;margin-inline:0}
+@media(max-width:760px){.mgrid.two:has(>:only-child){grid-template-columns:minmax(0,1fr)}.mshot.native img{height:292px}}
