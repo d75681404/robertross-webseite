@@ -72,3 +72,4 @@
 - 2026-11-29: Links entfernt (Sonos, Slim Devices, Hantz, PSB, Luxman-Service, RMP4, VirtualDub); Keces-Produktbilder verlinken auf kecesaudio.de/<produkt>/ (s300, p14, s4, p6, ephono-2), oBravo-Bild auf obravo.de. Noch offen: Fotos Straight Wire/oBravo, genaue Produkt-URLs oBravo/Straight Wire.
 - 2026-11-29: Produktübersicht nach Produktart und Hersteller (Keces, oBravo, Straight Wire) mit Hersteller-Filter; Quellen kecesaudio.de, obravo.de, Straight-Wire-Preisliste. Zuordnung einzelner Keces-Economy-Modelle (EUPHONY/EWAVE/EBRAVO) und IQRP nach Menü der Keces-Website, bitte prüfen.
 - 2026-11-29: Block „Technische Daten KECES“ entfernt (Kommentar: brauchen wir nicht).
+- 2026-11-29: BP600/1200/2400/5000, P3, E40, S125 aus Produktübersicht entfernt (auf Wunsch).
