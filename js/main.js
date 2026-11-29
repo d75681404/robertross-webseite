@@ -32,6 +32,7 @@
     tbtn.addEventListener('click', function () {
       mode = mode === 'auto' ? 'light' : mode === 'light' ? 'dark' : 'auto';
       try { if (mode === 'auto') { localStorage.removeItem('theme'); } else { localStorage.setItem('theme', mode); } } catch (e) {}
+      root.classList.add('theme-anim'); window.setTimeout(function () { root.classList.remove('theme-anim'); }, 600);
       apply();
     });
   }

@@ -78,3 +78,4 @@
 - 2026-11-29: Flackern beim Scrollen über Produktbildern: Hover-Filter/Transition der verlinkten Bilder entfernt (Layout-Test: keine Verschiebung, CLS 0).
 - 2026-11-29: oBravo-Foto auf feste Höhe 300 px (mobil 240 px) wie die Keces-Bilder; vorher Bruchteil-Pixelhöhe (467,7 px) – möglicher Grund fürs Flimmern beim Scrollen.
 - 2026-11-29: oBravo-Foto wieder 560×468 px (mobil 350×292), ganze Pixelwerte.
+- 2026-11-29: Flüssigere Übergänge: Einblenden nur noch von unten (kein seitliches Anfliegen), 1 s sanfte Kurve; Hell/Dunkel-Wechsel blendet über (0,5 s).
