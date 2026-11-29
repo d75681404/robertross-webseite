@@ -68,3 +68,4 @@
 - 2026-11-24: Einheitlicher Hintergrund (hell überall #fbfaf8, dunkel überall #0d0e0f); Produktfotos mit weißem Hintergrund im hellen Modus (S300+, P14, P6, Ephono+; S4/oBravo bleiben dunkel, Hintergrund nicht sauber freistellbar).
 - 2026-11-24: Dezenter Hinweis im Footer „Alle Bilder sind Originale, keine KI-generierten Inhalte“ (freiwillig; Aussage muss zur Bildrechte-Klärung passen).
 - 2026-11-24: Weiße Produktfoto-Varianten wieder entfernt; Fotos im hellen Modus wie Original (schwarz), Maße unverändert.
+- 2026-11-29: Nur noch Marken Keces, oBravo, Straight Wire (Eden, Pear Audio, Ferienhäuser, System Audio, Fonica entfernt); Bereich News & Chronik komplett entfernt (news.html/about.html leiten auf Startseite).
