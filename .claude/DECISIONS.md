@@ -87,3 +87,17 @@
 - 2026-12-01: Keces Gesamtprospekt 2019 entfernt; MegaHDS Hoch2, Chorus AG, Chorus biwi aus Übersicht entfernt; Gruppe Endstufen & Vollverstärker: S300+, S200i, S150i, S80i (S150i/S80i nur Namen, keine Daten).
 - 2026-12-01: Design-Überarbeitung (frontend-design): Überschriften leicht (300/400), Eyebrow-Beschriftungen entfernt, mehr Weißraum, ruhigere Reveal-Bewegung, Kennzahlen leichter. Inhalt unverändert.
 - 2026-12-01: S150i und S80i als Neu markiert, Zeile 'Ebenfalls neu' unter der S200i-Neuheit (nur Namen, keine Daten; 'Vollverstärker der Superior Series' ist Annahme aus Gruppenname).
+- 2026-12-01: Epower 24 V aus Übersicht entfernt; Beschriftungen (Eyebrow-Labels, Großbuchstaben bei Badge/Bildunterschriften) wieder wie vorher.
+- 2026-12-01: Überschriften-Gewichte wieder wie vorher (fett); Abstände und ruhigere Einblendung bleiben.
+- 2026-12-01: Dritte Farbe Messing (--brass) als Zweitakzent: Neuheit-Badge, Kennzahlen, Menü-Unterstrich, Hover-Linien, Fortschrittsbalken; interaktiv: Lichtkegel auf Karten, leichte Hero-Parallaxe (nur Maus, nicht bei reduzierter Bewegung).
+- 2026-12-01: Hell-Design überarbeitet: weiße Karten mit weichem Schatten, Messing-Linie zwischen Bereichen, sichtbarere Deko-Animationen (Teal), warmer Hero-Glanz, Lichtkegel nur beim Hover.
+- 2026-12-01: Cursor-Animation verstärkt: Lichtring folgt dem Zeiger, stärkerer Lichtkegel auf Karten, 3D-Neigung der Karten, Hero-Parallaxe ca. 2,5x; nur Maus, nicht bei reduzierter Bewegung.
+- 2026-12-01: Hell-Modus mit Dunkel-Atmosphäre: dunkle Neuheit-Bühne, ambientes Licht (Teal/Messing, langsam bewegt), stärkere Deko, Akzentbalken unter Bereichsüberschriften.
+- 2026-12-01: Hintergrund darf Verlauf sein (Vorgabe präzisiert). Scroll-Flackern bei allen Bildern: Ursache vermutlich mix-blend-mode des Ambient-Layers -> entfernt; Bilder mit eigener Compositing-Ebene. Bilder eingefasst (Messing-Rand, Radius 20px, Schatten im Hellen).
+- 2026-12-01: Hinweistext unter der Produktübersicht ('Zusammenstellung nach den Websites ...') entfernt.
+- 2026-12-01: DC-Kabel-Fotos ohne schwarze Balken (2x2, 3:2, cover), neu exportiert in 2000 px/q90.
+- 2026-12-01: Datenschutz-Checkbox im Design (eigener Stil statt weißem Systemkästchen).
+- 2026-12-01: Hover-Linie/Unterstreichung unter Bildunterschriften (Marken-Galerie) entfernt.
+- 2026-12-01: Cursor-Halo über Bildern ausgeblendet; Marken-Galerie Bilder füllen Rahmen (kein schwarzer Rand). DC-Kabel-Fotos Hintergrundbearbeitung (dunkles Studio) getestet und verworfen (Ausschnitt sah schlecht aus); Originalfotos bleiben.
+- 2026-12-01: Cursor-Lichtring nur noch über Kästchen (Karten, Neuheit-Block), nicht mehr global.
+- 2026-12-01: Cursor-Effekt (Lichtkegel + Ring) auch bei Produktübersicht-Kästchen (.po); im Hellen weiße Kästchen.

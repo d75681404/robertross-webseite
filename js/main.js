@@ -151,6 +151,60 @@
     });
   }
 
+  // Dezente Interaktion: Lichtkegel auf Karten, leichte Parallaxe im Hero (nur Maus, nicht bei reduzierter Bewegung)
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.querySelectorAll('.card, .neu, .po').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--mx', x + 'px');
+        c.style.setProperty('--my', y + 'px');
+        if (c.classList.contains('card')) {
+          c.style.setProperty('--ry', (((x / r.width) - 0.5) * 7).toFixed(2) + 'deg');
+          c.style.setProperty('--rx', (((y / r.height) - 0.5) * -7).toFixed(2) + 'deg');
+        }
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+    // Weicher Lichtring, der dem Mauszeiger folgt
+    var halo = document.createElement('div');
+    halo.className = 'cursor-halo'; halo.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(halo);
+    var tx = -200, ty = -200, hx = -200, hy = -200, raf = 0;
+    function loop() {
+      hx += (tx - hx) * 0.16; hy += (ty - hy) * 0.16;
+      halo.style.transform = 'translate3d(' + (hx - 160) + 'px,' + (hy - 160) + 'px,0)';
+      raf = (Math.abs(tx - hx) + Math.abs(ty - hy) > 0.5) ? requestAnimationFrame(loop) : 0;
+    }
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!raf) { raf = requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { halo.classList.remove('on'); });
+    // Lichtring nur über den Kästchen (Karten, Neuheit)
+    document.querySelectorAll('.card, .neu, .po').forEach(function (c) {
+      c.addEventListener('pointerenter', function (e) { tx = hx = e.clientX; ty = hy = e.clientY; halo.classList.add('on'); });
+      c.addEventListener('pointerleave', function () { halo.classList.remove('on'); });
+    });
+    document.querySelectorAll('.mshot img, .neu-img img').forEach(function (el) {
+      el.addEventListener('pointerenter', function () { halo.classList.add('hide'); });
+      el.addEventListener('pointerleave', function () { halo.classList.remove('hide'); });
+    });
+    document.querySelectorAll('a, button, summary').forEach(function (el) {
+      el.addEventListener('pointerenter', function () { halo.classList.add('big'); });
+      el.addEventListener('pointerleave', function () { halo.classList.remove('big'); });
+    });
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * -36).toFixed(1) + 'px');
+        hero.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * -24).toFixed(1) + 'px');
+      });
+      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--px', '0px'); hero.style.setProperty('--py', '0px'); });
+    }
+  }
+
   // Kontaktformular: zuerst Versand an den Server-Endpunkt (/_tp/form.php, turbopress).
   // Ist er nicht erreichbar oder antwortet nicht mit Erfolg, öffnet sich stattdessen
   // das E-Mail-Programm mit vorausgefüllter Nachricht – das Formular läuft nie ins Leere.
