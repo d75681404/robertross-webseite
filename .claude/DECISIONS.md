@@ -83,3 +83,7 @@
 - 2026-12-01: Preise-Sektion (Keces VK ab 1.1.2027, Straight Wire Stand 6/2026, Tabellen NF/LS/Digital, Netzkabel 1,5 m), RRossaudio Ultra Premium DC Netzkabel mit 4 Fotos, Übersicht ergänzt (S200i, Epower, DC-Kabel). Netzkabel-Längenmatrix SW nicht übernommen (nicht lesbar).
 - 2026-12-01: Preis-Sektion wieder entfernt; Preislisten (Keces ab 1.1.2027, Straight Wire 6/2026) und DC-Kabel-Datenblätter nur als PDF im Bereich Downloads (download/pdf). DC-Kabel-Fotos im Keces-Galeriestil mit Bildunterschriften.
 - 2026-12-01: KECES S200i Broschüre (vorläufig) eingebaut: Bild in Galerie, Textblock, PDF in Downloads; Marke RRossaudio ergänzt.
+- 2026-12-01: S200i als Neuheit (Block #neuheit am Anfang der Produkte, Badge, Kennzahlen); Galerie-Duplikat entfernt.
+- 2026-12-01: Keces Gesamtprospekt 2019 entfernt; MegaHDS Hoch2, Chorus AG, Chorus biwi aus Übersicht entfernt; Gruppe Endstufen & Vollverstärker: S300+, S200i, S150i, S80i (S150i/S80i nur Namen, keine Daten).
+- 2026-12-01: Design-Überarbeitung (frontend-design): Überschriften leicht (300/400), Eyebrow-Beschriftungen entfernt, mehr Weißraum, ruhigere Reveal-Bewegung, Kennzahlen leichter. Inhalt unverändert.
+- 2026-12-01: S150i und S80i als Neu markiert, Zeile 'Ebenfalls neu' unter der S200i-Neuheit (nur Namen, keine Daten; 'Vollverstärker der Superior Series' ist Annahme aus Gruppenname).
