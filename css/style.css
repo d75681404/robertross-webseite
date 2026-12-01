@@ -599,3 +599,11 @@ footer .ainote{margin:10px 0 0;font-size:12px;opacity:.7;text-align:center}
   .reveal.in{transform:none}
   html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color .5s ease,color .5s ease,border-color .5s ease,fill .5s ease,stroke .5s ease!important}
 }
+/* Kontakt und Fußzeile: kein eigener Hintergrund mehr, der Seitenhintergrund läuft ohne Kante durch */
+section.dark:not(.hero),section.dark:not(.hero)::before,footer{background:transparent!important}
+section.dark:not(.hero)::before{display:none}
+
+/* DC-Kabel */
+.feat{margin:12px 0 14px;padding-left:1.2em}.feat li{margin:4px 0}
+.blogo .bword{font-size:26px;font-weight:700;letter-spacing:.04em;color:var(--ink)}.blogo .bword::first-letter{color:var(--accent-2)}
+.s200{margin:34px 0 8px;max-width:46em}.s200 h4{font-size:20px;margin:0 0 8px}.s200 small{font-weight:400;color:var(--ink-2)}

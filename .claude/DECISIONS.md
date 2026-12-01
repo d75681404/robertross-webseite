@@ -79,3 +79,7 @@
 - 2026-11-29: oBravo-Foto auf feste Höhe 300 px (mobil 240 px) wie die Keces-Bilder; vorher Bruchteil-Pixelhöhe (467,7 px) – möglicher Grund fürs Flimmern beim Scrollen.
 - 2026-11-29: oBravo-Foto wieder 560×468 px (mobil 350×292), ganze Pixelwerte.
 - 2026-11-29: Flüssigere Übergänge: Einblenden nur noch von unten (kein seitliches Anfliegen), 1 s sanfte Kurve; Hell/Dunkel-Wechsel blendet über (0,5 s).
+- 2026-11-30: Kante über Kontakt entfernt (Kontakt/Footer ohne eigenen Hintergrund, Seitenhintergrund läuft durch). GitHub-Sync nur noch auf Zuruf; Stand GitHub: Commit 6fd84fd.
+- 2026-12-01: Preise-Sektion (Keces VK ab 1.1.2027, Straight Wire Stand 6/2026, Tabellen NF/LS/Digital, Netzkabel 1,5 m), RRossaudio Ultra Premium DC Netzkabel mit 4 Fotos, Übersicht ergänzt (S200i, Epower, DC-Kabel). Netzkabel-Längenmatrix SW nicht übernommen (nicht lesbar).
+- 2026-12-01: Preis-Sektion wieder entfernt; Preislisten (Keces ab 1.1.2027, Straight Wire 6/2026) und DC-Kabel-Datenblätter nur als PDF im Bereich Downloads (download/pdf). DC-Kabel-Fotos im Keces-Galeriestil mit Bildunterschriften.
+- 2026-12-01: KECES S200i Broschüre (vorläufig) eingebaut: Bild in Galerie, Textblock, PDF in Downloads; Marke RRossaudio ergänzt.
