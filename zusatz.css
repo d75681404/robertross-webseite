@@ -1,0 +1,24 @@
+/* Ergänzungen zu style.css */
+
+/* Abstände: kein Leerraum am Ende von Karten und Listen */
+.card>:last-child,.dl:last-child,.linklist:last-child{margin-bottom:0}
+#links .wrap>.reveal:last-child{margin-bottom:0}
+#support .wrap>p.muted:last-child{margin-bottom:0}
+
+/* Kontakt im hellen Modus: gleiche Farbe wie die übrigen Abschnitte */
+@media not (prefers-color-scheme: dark){
+:root:not([data-theme="dark"]) #kontakt{background:var(--bg);color:var(--ink)}
+:root:not([data-theme="dark"]) #kontakt .muted,:root:not([data-theme="dark"]) #kontakt .contact b,:root:not([data-theme="dark"]) #kontakt .cform label{color:var(--ink-2)}
+:root:not([data-theme="dark"]) #kontakt .eyebrow,:root:not([data-theme="dark"]) #kontakt a{color:var(--link)}
+:root:not([data-theme="dark"]) #kontakt a.btn{color:var(--on-accent)}
+:root:not([data-theme="dark"]) #kontakt .cform input[type=text],:root:not([data-theme="dark"]) #kontakt .cform input[type=email],:root:not([data-theme="dark"]) #kontakt .cform textarea{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink)}
+:root:not([data-theme="dark"]) #kontakt .fl{color:var(--accent)}
+:root:not([data-theme="dark"]) #kontakt .deco{stroke:var(--accent)}
+}
+:root[data-theme="light"] #kontakt{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] #kontakt .muted,:root[data-theme="light"] #kontakt .contact b,:root[data-theme="light"] #kontakt .cform label{color:var(--ink-2)}
+:root[data-theme="light"] #kontakt .eyebrow,:root[data-theme="light"] #kontakt a{color:var(--link)}
+:root[data-theme="light"] #kontakt a.btn{color:var(--on-accent)}
+:root[data-theme="light"] #kontakt .cform input[type=text],:root[data-theme="light"] #kontakt .cform input[type=email],:root[data-theme="light"] #kontakt .cform textarea{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink)}
+:root[data-theme="light"] #kontakt .fl{color:var(--accent)}
+:root[data-theme="light"] #kontakt .deco{stroke:var(--accent)}
