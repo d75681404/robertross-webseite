@@ -867,6 +867,9 @@ main>section.hero{padding-bottom:calc(var(--sp) + 44px)}
 /* ---- Bedienung: Mindestgröße 24 px für Klickziele (WCAG 2.2, 2.5.8) ---- */
 .menu a{display:inline-block;padding-block:4px}
 .po li a{display:block;margin:-4px -12px;padding:4px 12px}
+/* „Neu“-Kennzeichnung steht immer direkt hinter dem Namen, in einer Zeile */
+.po li:has(.newtag){display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.po li:has(.newtag) a{display:inline-block;margin:0;padding:4px 0}
 .linklist li a{display:block;margin:-7px -16px;padding:7px 16px}
 .dealer a,.po-b a{display:inline-block;padding-block:3px}
 footer li a,footer p a,.contact a{display:inline-block;padding-block:3px}
