@@ -151,6 +151,40 @@
     });
   }
 
+  // Downloads: nach Marke und Art filtern (ohne JavaScript sind alle Dokumente sichtbar)
+  var dlWrap = document.getElementById('downloads');
+  if (dlWrap) {
+    var dlState = { b: 'all', t: 'all' };
+    var dlCount = dlWrap.querySelector('.dl-count');
+    var dlEmpty = dlWrap.querySelector('.dl-empty');
+    var dlApply = function () {
+      var shown = 0;
+      Array.prototype.forEach.call(dlWrap.querySelectorAll('.dl-brand'), function (card) {
+        var brandOk = dlState.b === 'all' || card.getAttribute('data-b') === dlState.b;
+        var any = false;
+        Array.prototype.forEach.call(card.querySelectorAll('.dl-sec'), function (sec) {
+          var ok = brandOk && (dlState.t === 'all' || sec.getAttribute('data-t') === dlState.t);
+          sec.hidden = !ok;
+          if (ok) { any = true; shown += sec.querySelectorAll('.dl a').length; }
+        });
+        card.hidden = !any;
+      });
+      if (dlCount) { dlCount.textContent = shown + (shown === 1 ? ' Dokument' : ' Dokumente'); }
+      if (dlEmpty) { dlEmpty.hidden = shown !== 0; }
+    };
+    Array.prototype.forEach.call(dlWrap.querySelectorAll('.po-filter'), function (group) {
+      var g = group.getAttribute('data-g');
+      var btns = group.querySelectorAll('button');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          dlState[g] = b.getAttribute('data-f');
+          Array.prototype.forEach.call(btns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          dlApply();
+        });
+      });
+    });
+  }
+
   // Dezente Interaktion: Lichtkegel auf Karten, leichte Parallaxe im Hero (nur Maus, nicht bei reduzierter Bewegung)
   if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
     document.querySelectorAll('.card, .neu, .po').forEach(function (c) {

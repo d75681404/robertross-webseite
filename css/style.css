@@ -195,7 +195,7 @@ mark.todo{background:var(--mark);color:var(--mark-ink);padding:1px 6px;border-ra
 
 /* Footer */
 footer{background:var(--dark);color:var(--on-dark-2);padding:64px 0 30px;font-size:15px}
-footer h4{color:var(--on-dark);font-size:14px;margin:0 0 14px;font-weight:650}
+footer .fh{color:var(--on-dark);font-size:14px;margin:0 0 14px;font-weight:650}
 footer a{color:var(--on-dark-2)}
 footer a:hover{color:var(--on-dark)}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -793,3 +793,115 @@ input[type=checkbox]:focus-visible{outline:none;box-shadow:0 0 0 3px color-mix(i
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .po{background-color:#fff;box-shadow:0 1px 2px rgba(20,40,40,.04),0 16px 34px -24px rgba(20,70,70,.22)}}
 :root[data-theme="light"] .po{background-color:#fff;box-shadow:0 1px 2px rgba(20,40,40,.04),0 16px 34px -24px rgba(20,70,70,.22)}
+
+/* ---- Ergänzungen (Dezember 2026): Abstände, Kontakt und Karten im hellen Modus ---- */
+/* Abstände: kein Leerraum am Ende von Karten und Listen */
+.card>:last-child,.dl:last-child,.linklist:last-child{margin-bottom:0}
+#links .wrap>.reveal:last-child{margin-bottom:0}
+#support .wrap>p.muted:last-child{margin-bottom:0}
+
+/* Kontakt im hellen Modus: gleiche Farbe wie die übrigen Abschnitte */
+@media not (prefers-color-scheme: dark){
+:root:not([data-theme="dark"]) #kontakt{background:var(--bg);color:var(--ink)}
+:root:not([data-theme="dark"]) #kontakt .muted,:root:not([data-theme="dark"]) #kontakt .contact b,:root:not([data-theme="dark"]) #kontakt .cform label{color:var(--ink-2)}
+:root:not([data-theme="dark"]) #kontakt .eyebrow,:root:not([data-theme="dark"]) #kontakt a{color:var(--link)}
+:root:not([data-theme="dark"]) #kontakt a.btn{color:var(--on-accent)}
+:root:not([data-theme="dark"]) #kontakt .cform input[type=text],:root:not([data-theme="dark"]) #kontakt .cform input[type=email],:root:not([data-theme="dark"]) #kontakt .cform textarea{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink)}
+:root:not([data-theme="dark"]) #kontakt .fl{color:var(--accent)}
+:root:not([data-theme="dark"]) #kontakt .deco{stroke:var(--accent)}
+}
+:root[data-theme="light"] #kontakt{background:var(--bg);color:var(--ink)}
+:root[data-theme="light"] #kontakt .muted,:root[data-theme="light"] #kontakt .contact b,:root[data-theme="light"] #kontakt .cform label{color:var(--ink-2)}
+:root[data-theme="light"] #kontakt .eyebrow,:root[data-theme="light"] #kontakt a{color:var(--link)}
+:root[data-theme="light"] #kontakt a.btn{color:var(--on-accent)}
+:root[data-theme="light"] #kontakt .cform input[type=text],:root[data-theme="light"] #kontakt .cform input[type=email],:root[data-theme="light"] #kontakt .cform textarea{border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink)}
+:root[data-theme="light"] #kontakt .fl{color:var(--accent)}
+:root[data-theme="light"] #kontakt .deco{stroke:var(--accent)}
+
+/* Einheitliche Abstände: ein Abschnittsabstand, zwei Blockabstände */
+:root{--sp:clamp(72px,10vw,128px);--gap-s:20px;--gap-l:56px}
+main>section:not(.hero):not(.facts),main>section#support,main>section#kontakt{padding-block:var(--sp)}
+main>section.hero{padding-bottom:calc(var(--sp) + 44px)}
+.grid,.mgrid{gap:var(--gap-s)!important}
+.neu{margin-bottom:var(--gap-l)!important}
+.neu-more{margin-top:0!important;margin-bottom:var(--gap-l)!important}
+.marken{margin-bottom:var(--gap-l)}
+#produktuebersicht{margin-top:0!important}
+#produkte .wrap>h3.reveal{margin:var(--gap-l) 0 var(--gap-s)!important}
+#support .grid+.card,#support .card+.card{margin-top:var(--gap-s)!important}
+#support .wrap>p.muted{margin-top:var(--gap-s)!important}
+
+/* Heller Modus: Hintergrund-Logo wie im dunklen Modus (dort ::before, hier ist ::before die Trennlinie) */
+@media not (prefers-color-scheme: dark){
+:root:not([data-theme="dark"]) section.alt::after,:root:not([data-theme="dark"]) section.wm::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:320px;background:var(--wm) center/contain no-repeat;opacity:.09;pointer-events:none;z-index:0}
+:root:not([data-theme="dark"]) #produkte::after{display:none}
+:root:not([data-theme="dark"]) section.alt>.wrap,:root:not([data-theme="dark"]) section.wm>.wrap{position:relative;z-index:1}
+}
+:root[data-theme="light"] section.alt::after,:root[data-theme="light"] section.wm::after{content:"";position:absolute;right:-60px;top:40px;width:420px;height:320px;background:var(--wm) center/contain no-repeat;opacity:.09;pointer-events:none;z-index:0}
+:root[data-theme="light"] #produkte::after{display:none}
+:root[data-theme="light"] section.alt>.wrap,:root[data-theme="light"] section.wm>.wrap{position:relative;z-index:1}
+
+/* Heller Modus: alle Karten dunkel wie im dunklen Modus */
+@media not (prefers-color-scheme: dark){
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .po,:root:not([data-theme="dark"]) details,:root:not([data-theme="dark"]) .facts .row{--bg:#0d0e0f;--bg2:#151718;--card:rgba(255,255,255,.055);--card-b:rgba(74,158,161,.28);--ink:#ecedec;--ink-2:#a3a8a8;--line:rgba(74,158,161,.25);--link:#4a9ea1;--c1:#4a9ea1;--c2:#4a9ea1;--c3:#4a9ea1;--brass:#cdb07a;--fg:#ecedec;--spot:rgba(205,176,122,.20);color:#ecedec;color-scheme:dark}
+:root:not([data-theme="dark"]) .card,:root:not([data-theme="dark"]) .po,:root:not([data-theme="dark"]) details{background-color:#151718;border-color:rgba(74,158,161,.28)}
+:root:not([data-theme="dark"]) .facts .row{background:rgba(74,158,161,.28);border-color:rgba(74,158,161,.28)}
+:root:not([data-theme="dark"]) .facts .row div{background:#151718}
+:root:not([data-theme="dark"]) .facts .row div b{color:#4a9ea1}
+:root:not([data-theme="dark"]) .card .dl a,:root:not([data-theme="dark"]) .pdet{background-color:rgba(255,255,255,.055)}
+:root:not([data-theme="dark"]) .po-row{background-color:transparent}
+:root:not([data-theme="dark"]) .card .blogo.tr .on-dark{display:block}
+:root:not([data-theme="dark"]) .card .blogo.tr .on-light{display:none}
+}
+:root[data-theme="light"] .card,:root[data-theme="light"] .po,:root[data-theme="light"] details,:root[data-theme="light"] .facts .row{--bg:#0d0e0f;--bg2:#151718;--card:rgba(255,255,255,.055);--card-b:rgba(74,158,161,.28);--ink:#ecedec;--ink-2:#a3a8a8;--line:rgba(74,158,161,.25);--link:#4a9ea1;--c1:#4a9ea1;--c2:#4a9ea1;--c3:#4a9ea1;--brass:#cdb07a;--fg:#ecedec;--spot:rgba(205,176,122,.20);color:#ecedec;color-scheme:dark}
+:root[data-theme="light"] .card,:root[data-theme="light"] .po,:root[data-theme="light"] details{background-color:#151718;border-color:rgba(74,158,161,.28)}
+:root[data-theme="light"] .facts .row{background:rgba(74,158,161,.28);border-color:rgba(74,158,161,.28)}
+:root[data-theme="light"] .facts .row div{background:#151718}
+:root[data-theme="light"] .facts .row div b{color:#4a9ea1}
+:root[data-theme="light"] .card .dl a,:root[data-theme="light"] .pdet{background-color:rgba(255,255,255,.055)}
+:root[data-theme="light"] .po-row{background-color:transparent}
+:root[data-theme="light"] .card .blogo.tr .on-dark{display:block}
+:root[data-theme="light"] .card .blogo.tr .on-light{display:none}
+
+
+/* ---- Bedienung: Mindestgröße 24 px für Klickziele (WCAG 2.2, 2.5.8) ---- */
+.menu a{display:inline-block;padding-block:4px}
+.po li a{display:block;margin:-4px -12px;padding:4px 12px}
+.linklist li a{display:block;margin:-7px -16px;padding:7px 16px}
+.dealer a,.po-b a{display:inline-block;padding-block:3px}
+footer li a,footer p a,.contact a{display:inline-block;padding-block:3px}
+.chk input{min-width:24px;min-height:24px}
+
+/* ---- Druck: nur Inhalt, ohne Navigation und Dekoration ---- */
+@media print{
+.nav,.deco,.skip,.themebtn,.burger,.po-filter,body::after,section::before,section::after{display:none!important}
+body{background:#fff!important;color:#000!important}
+section{padding-block:24px!important;break-inside:avoid-page}
+.card,.po,details,.facts .row,.facts .row div{background:#fff!important;color:#000!important;box-shadow:none!important;border-color:#999!important;--ink:#000;--ink-2:#222;--link:#000;color:#000!important}
+a{color:#000!important;text-decoration:underline}
+}
+
+/* Produktfotos: im hellen Modus freigestellte Varianten auf hellem Grund */
+.mshot img.on-light{display:none}
+@media not (prefers-color-scheme: dark){
+:root:not([data-theme="dark"]) .mshot img.on-dark:has(+img.on-light){display:none}
+:root:not([data-theme="dark"]) .mshot img.on-light{display:block;object-fit:contain!important;background:linear-gradient(180deg,#fff,#f1f0ec);border:1px solid rgba(10,40,40,.10)}
+}
+:root[data-theme="light"] .mshot img.on-dark:has(+img.on-light){display:none}
+:root[data-theme="light"] .mshot img.on-light{display:block;object-fit:contain!important;background:linear-gradient(180deg,#fff,#f1f0ec);border:1px solid rgba(10,40,40,.10)}
+
+
+/* ---- Downloads: Filter, Abschnitte in fester Reihenfolge ---- */
+.dl-bar{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--gap-s,20px);margin-bottom:var(--gap-s,20px)}
+.dl-filters{display:grid;gap:12px}
+.dl-count{margin:0;font-size:14px;color:var(--ink-2)}
+.dl-brand{margin-bottom:var(--gap-s,20px)}
+.dl-brand>p{margin:0 0 4px}
+.dl-secs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 28px;align-items:start}
+.dl-sec .label{margin-top:1em}
+.dl-sec .dl{display:grid;gap:8px}
+.dl-wrap .dl a{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.dl-wrap .dl a[href$=".pdf"]::after{content:"PDF";flex:none;font-size:11px;letter-spacing:.1em;font-weight:650;color:var(--ink-2);border:1px solid var(--card-b);border-radius:6px;padding:1px 6px}
+.dl-wrap [hidden]{display:none!important}
+.dl-wrap + p.muted{margin-top:var(--gap-s,20px)}
+.no-js .dl-filters{display:none}

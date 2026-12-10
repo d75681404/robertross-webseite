@@ -26,3 +26,11 @@
 **Nicht getestet:** Firefox, WebKit, Lighthouse, axe-core, Screenreader, externe Links, Formularversand (siehe TESTBERICHT.md).
 
 **Nicht umsetzbar in dieser Umgebung:** Installation von MCP-Servern (Playwright-MCP vorhanden; Chrome DevTools, Context7, GitHub nicht installiert – kein Netzzugang) und Werkzeugen (Lighthouse, axe-core, ESLint, Prettier).
+
+**Neu (2026-12-05)**
+- Prospekte Pier/Superior/Essential: Titel aus den Prospektseiten abgeleitet; bitte prüfen. Originale (168/110/42 MB) liegen bei dir; die Webversionen sind Seitenbilder ohne Text und Links.
+- Fußzeile der 404-Seite nutzt absolute Pfade (`/css/style.css`); das gilt nur bei Auslieferung unter der Domain-Wurzel (robertross.de), nicht unter einer GitHub-Pages-Unteradresse.
+- Foto KECES P14 ist im Original links und rechts angeschnitten; ein vollständiges Foto vom Hersteller wäre besser.
+- Im hellen Modus noch dunkel: Fotos P14, Ephono+ und oBravo (in den Prospekten gibt es keine freigestellten Bilder davon). Für S300+, S4 und P6 sind helle Varianten eingebaut; Nutzungsrechte der aus den Prospekten entnommenen Bilder bitte bestätigen.
+- Nicht geprüft: Lighthouse, axe-core, Firefox, WebKit, echte Mobilgeräte, Screenreader, Formularversand auf dem Zielserver, externe Links (kein Netzzugang).
+- Die Prospekt-PDFs zeigen S60/S80/S150 ohne „i“ (Originaltext des Herstellers, nicht geändert).
