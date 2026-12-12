@@ -10,6 +10,7 @@
 - Barrierefreiheit: Footer-Überschriften als h2 (keine Sprünge mehr in der Gliederung).
 - SEO: canonical/og:url der Startseite = Domain-Wurzel (passend zu sitemap.xml und JSON-LD), lastmod, og:image, color-scheme- und referrer-Meta, 404-Seite.
 - Bilder: DC-Kabel- und S200i-Fotos auf 1200 px Breite optimiert (zusammen ca. 330 KB statt 590 KB), width/height für alle Produktbilder.
+- Ferienhäuser Ostsee (darssprerow.de) wieder als Karte unter „Marken“ eingebaut (Logo und Text wie vor der Entfernung am 29.11.2026).
 - Downloads neu geordnet: Filter nach Marke (Keces, Straight Wire, RRossaudio) und Art (Preislisten, Prospekte, Datenblätter, Anleitungen), Dokumentzähler, pro Marke immer dieselbe Reihenfolge der Abschnitte (Preislisten, Prospekte, Datenblätter, Anleitungen), PDF-Kennzeichnung. Ohne JavaScript bleiben alle Dokumente sichtbar.
 - Netzleisten (Straight Wire) aus der Produktübersicht entfernt; Überschrift „Netzkabel“.
 - Support: Kabel-Datenblätter (Andriana, Apex, Arabella, Core) stehen jetzt in der Karte „Keces Audio“; Superior-Prospekt mit „S80i und S150i“ benannt.

@@ -101,3 +101,4 @@
 - 2026-12-01: Cursor-Halo über Bildern ausgeblendet; Marken-Galerie Bilder füllen Rahmen (kein schwarzer Rand). DC-Kabel-Fotos Hintergrundbearbeitung (dunkles Studio) getestet und verworfen (Ausschnitt sah schlecht aus); Originalfotos bleiben.
 - 2026-12-01: Cursor-Lichtring nur noch über Kästchen (Karten, Neuheit-Block), nicht mehr global.
 - 2026-12-01: Cursor-Effekt (Lichtkegel + Ring) auch bei Produktübersicht-Kästchen (.po); im Hellen weiße Kästchen.
+- 2026-12-10: Ferienhäuser Ostsee (darssprerow.de) auf Wunsch des Auftraggebers wieder eingebaut (Karte unter „Marken“, nur Ferienhäuser; Eden, Pear Audio, System Audio, Fonica und News bleiben entfernt).
