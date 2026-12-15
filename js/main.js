@@ -1,0 +1,233 @@
+(function () {
+  'use strict';
+  document.documentElement.classList.remove('no-js');
+
+  // Mobile-Menü
+  var burger = document.querySelector('.burger'), menu = document.getElementById('menu');
+  if (burger && menu) {
+    burger.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.tagName === 'A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  // Hell-/Dunkelmodus: standardmäßig automatisch nach Gerät (System-Einstellung).
+  // Der Umschalter wechselt Automatisch → Hell → Dunkel; die Wahl wird gespeichert, falls der Browser es erlaubt.
+  var root = document.documentElement, tbtn = document.querySelector('.themebtn');
+  var mode = 'auto';
+  try { var saved = localStorage.getItem('theme'); if (saved === 'light' || saved === 'dark') { mode = saved; } } catch (e) {}
+  var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var apply = function () {
+    if (mode === 'auto') { root.removeAttribute('data-theme'); } else { root.setAttribute('data-theme', mode); }
+    if (tbtn) {
+      var label = { auto: ['◐', 'Darstellung: automatisch nach Gerät. Zum Umschalten klicken (nächster Modus: hell)'],
+                    light: ['☀', 'Darstellung: hell. Zum Umschalten klicken (nächster Modus: dunkel)'],
+                    dark: ['☾', 'Darstellung: dunkel. Zum Umschalten klicken (nächster Modus: automatisch)'] }[mode];
+      tbtn.textContent = label[0]; tbtn.setAttribute('aria-label', label[1]); tbtn.title = label[1];
+    }
+  };
+  var transitionTheme = function () {
+    if (prefersReducedMotion) { apply(); return; }
+    root.classList.add('theme-anim');
+    window.requestAnimationFrame(function () {
+      apply();
+      window.setTimeout(function () { root.classList.remove('theme-anim'); }, 400);
+    });
+  };
+  if (tbtn) {
+    tbtn.addEventListener('click', function () {
+      mode = mode === 'auto' ? 'light' : mode === 'light' ? 'dark' : 'auto';
+      try { if (mode === 'auto') { localStorage.removeItem('theme'); } else { localStorage.setItem('theme', mode); } } catch (e) {}
+      transitionTheme();
+    });
+  }
+  apply();
+
+  // Einblenden beim Scrollen
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('in'); }); }
+  else {
+    // „Zusammenbauen“: jedes Element fliegt aus wechselnder Richtung an seinen Platz (gleiche Dauer, kleiner Versatz je Geschwister)
+    var dirs = ['l', 'u', 'r', 's'];
+    items.forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentNode.children, function (c) { return c.classList.contains('reveal') || c.querySelector('.reveal') === null; }), i = Math.max(0, sibs.indexOf(el));
+      el.setAttribute('data-from', 'u');
+      el.__d = Math.min(i, 4) * 0.05;
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        var el = en.target;
+        if (en.isIntersecting) {
+          el.style.setProperty('--rd', el.__d + 's'); el.classList.add('in');
+          clearTimeout(el.__t); el.__t = setTimeout(function () { el.style.setProperty('--rd', '0s'); }, 1300);
+        } else { el.style.setProperty('--rd', '0s'); el.classList.remove('in'); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    items.forEach(function (el) { io.observe(el); });
+    // Abschnitte: Zeichnungen und Hintergrundzeichen bauen sich beim ersten Erscheinen auf
+    var secIO = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('seen'); secIO.unobserve(en.target); } });
+    }, { threshold: 0.05 });
+    document.querySelectorAll('section').forEach(function (sx) { secIO.observe(sx); });
+
+  }
+
+  // Aktiver Menüpunkt anhand der zuletzt erreichten Abschnittsmarke
+  var menuTargets = Array.prototype.map.call(document.querySelectorAll('.menu a[href^="#"]'), function (a) {
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    return target ? { link: a, target: target } : null;
+  }).filter(function (item) { return item !== null; });
+  var menuUpdatePending = false;
+  function updateActiveMenu() {
+    menuUpdatePending = false;
+    var nav = document.querySelector('.nav');
+    var activationLine = nav ? nav.getBoundingClientRect().bottom + 20 : 80;
+    var activeLink = null;
+    menuTargets.forEach(function (item) {
+      if (item.target.getBoundingClientRect().top <= activationLine) { activeLink = item.link; }
+    });
+    menuTargets.forEach(function (item) { item.link.classList.toggle('on', item.link === activeLink); });
+  }
+  function queueActiveMenuUpdate() {
+    if (!menuUpdatePending) {
+      menuUpdatePending = true;
+      window.requestAnimationFrame(updateActiveMenu);
+    }
+  }
+  window.addEventListener('scroll', queueActiveMenuUpdate, { passive: true });
+  window.addEventListener('resize', queueActiveMenuUpdate);
+  window.addEventListener('load', queueActiveMenuUpdate);
+  queueActiveMenuUpdate();
+
+
+  // Animationen: Lesefortschritt, Parallaxe der Zeichnungen, Lichtkegel auf Produktkacheln (nicht bei „Bewegung reduzieren“)
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    var bar = document.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
+    var decos = Array.prototype.slice.call(document.querySelectorAll('.deco')), ticking = false;
+    var frame = function () {
+      ticking = false;
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.setProperty('--p', h > 0 ? Math.min(1, window.scrollY / h).toFixed(4) : 0);
+      var vc = window.innerHeight / 2;
+      decos.forEach(function (d) {
+        var sec = d.parentNode, r = sec.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > window.innerHeight + 200) { return; }
+        var off = ((r.top + r.height / 2) - vc) * -0.07;
+        d.style.setProperty('--py', Math.max(-60, Math.min(60, off)).toFixed(1) + 'px');
+      });
+    };
+    var onScroll = function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+    window.addEventListener('scroll', onScroll, { passive: true }); window.addEventListener('resize', onScroll); frame();
+  }
+
+
+  // Aufklappen mit Animation (Höhe + Einblenden); bei „Bewegung reduzieren“ ganz normal ohne Animation
+  if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) && 'animate' in Element.prototype) {
+    document.querySelectorAll('details').forEach(function (d) {
+      var sum = d.querySelector('summary'), body = d.querySelector('.dbody'), anim = null;
+      if (!sum || !body) { return; }
+      sum.addEventListener('click', function (e) {
+        e.preventDefault();
+        if (anim) { anim.cancel(); }
+        var opening = !d.open;
+        if (opening) { d.open = true; }
+        var h = body.offsetHeight;
+        body.style.overflow = 'hidden';
+        var frames = opening
+          ? [{ height: '0px', opacity: 0, transform: 'translateY(-8px)' }, { height: h + 'px', opacity: 1, transform: 'none' }]
+          : [{ height: h + 'px', opacity: 1, transform: 'none' }, { height: '0px', opacity: 0, transform: 'translateY(-8px)' }];
+        anim = body.animate(frames, { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+        anim.onfinish = function () { if (!opening) { d.open = false; } body.style.overflow = ''; anim = null; };
+        anim.oncancel = function () { body.style.overflow = ''; };
+      });
+    });
+  }
+
+
+  // Defekte Original-Bilder ausblenden statt kaputtes Symbol zu zeigen
+  document.querySelectorAll('img[data-orig]').forEach(function (img) {
+    img.addEventListener('error', function () { img.style.display = 'none'; });
+  });
+
+  // Copyright-Jahr automatisch
+  var yr = document.getElementById('yr'); if (yr) { yr.textContent = new Date().getFullYear(); }
+
+  // Produktübersicht: nach Hersteller filtern (ohne JavaScript sind alle Produkte sichtbar)
+  var poWrap = document.getElementById('produktuebersicht');
+  if (poWrap) {
+    var poBtns = poWrap.querySelectorAll('.po-filter button');
+    Array.prototype.forEach.call(poBtns, function (b) {
+      b.addEventListener('click', function () {
+        var f = b.getAttribute('data-f');
+        Array.prototype.forEach.call(poBtns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+        Array.prototype.forEach.call(poWrap.querySelectorAll('.po'), function (sec) {
+          var any = false;
+          Array.prototype.forEach.call(sec.querySelectorAll('.po-row'), function (r) {
+            var show = f === 'all' || r.getAttribute('data-b') === f; r.hidden = !show; if (show) { any = true; }
+          });
+          sec.hidden = !any;
+        });
+      });
+    });
+  }
+
+  // Downloads: nach Marke und Art filtern (ohne JavaScript sind alle Dokumente sichtbar)
+  var dlWrap = document.getElementById('downloads');
+  if (dlWrap) {
+    var dlState = { b: 'all', t: 'all' };
+    var dlCount = dlWrap.querySelector('.dl-count');
+    var dlEmpty = dlWrap.querySelector('.dl-empty');
+    var dlApply = function () {
+      var shown = 0;
+      Array.prototype.forEach.call(dlWrap.querySelectorAll('.dl-brand'), function (card) {
+        var brandOk = dlState.b === 'all' || card.getAttribute('data-b') === dlState.b;
+        var any = false;
+        Array.prototype.forEach.call(card.querySelectorAll('.dl-sec'), function (sec) {
+          var ok = brandOk && (dlState.t === 'all' || sec.getAttribute('data-t') === dlState.t);
+          sec.hidden = !ok;
+          if (ok) { any = true; shown += sec.querySelectorAll('.dl a').length; }
+        });
+        card.hidden = !any;
+      });
+      if (dlCount) { dlCount.textContent = shown + (shown === 1 ? ' Dokument' : ' Dokumente'); }
+      if (dlEmpty) { dlEmpty.hidden = shown !== 0; }
+    };
+    Array.prototype.forEach.call(dlWrap.querySelectorAll('.po-filter'), function (group) {
+      var g = group.getAttribute('data-g');
+      var btns = group.querySelectorAll('button');
+      Array.prototype.forEach.call(btns, function (b) {
+        b.addEventListener('click', function () {
+          dlState[g] = b.getAttribute('data-f');
+          Array.prototype.forEach.call(btns, function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+          dlApply();
+        });
+      });
+    });
+  }
+
+  // Kartenneigung und leichte Parallaxe im Hero (nur Maus, nicht bei reduzierter Bewegung)
+  if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    document.querySelectorAll('.card').forEach(function (c) {
+      c.addEventListener('pointermove', function (e) {
+        var r = c.getBoundingClientRect();
+        var x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--ry', (((x / r.width) - 0.5) * 7).toFixed(2) + 'deg');
+        c.style.setProperty('--rx', (((y / r.height) - 0.5) * -7).toFixed(2) + 'deg');
+      });
+      c.addEventListener('pointerleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+    });
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      hero.addEventListener('pointermove', function (e) {
+        var r = hero.getBoundingClientRect();
+        hero.style.setProperty('--px', (((e.clientX - r.left) / r.width - 0.5) * -36).toFixed(1) + 'px');
+        hero.style.setProperty('--py', (((e.clientY - r.top) / r.height - 0.5) * -24).toFixed(1) + 'px');
+      });
+      hero.addEventListener('pointerleave', function () { hero.style.setProperty('--px', '0px'); hero.style.setProperty('--py', '0px'); });
+    }
+  }
+
+})();
